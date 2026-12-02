@@ -700,64 +700,56 @@
     const STORAGE_KEY = 'zhongshan_seating_chart_v2';
     const SNAPSHOTS_KEY = 'zhongshan_seating_snapshots_v1';
 
-    // 圖片與截圖中的 37 位學生名單與對應原始座位座標 (col: 1~8, row: 1~9)
-    const PRESET_DATA = [
-      // 第 1 排 (緊鄰講台，最下方)
-      { col: 1, row: 1, id: '331045', name: '楊昕霈', gender: '女' },
-      { col: 2, row: 1, id: '331021', name: '翁昕伶', gender: '女' },
-      { col: 3, row: 1, id: '331010', name: '周庭卉', gender: '女' },
-      { col: 4, row: 1, id: '331038', name: '賴柏嘉', gender: '男' },
-      { col: 5, row: 1, id: '331042', name: '簡睿蓁', gender: '女' },
-      { col: 6, row: 1, id: '331023', name: '許世賢', gender: '男' },
-      { col: 7, row: 1, id: '331032', name: '黃承楷', gender: '男' },
-      { col: 8, row: 1, id: '331011', name: '林建志', gender: '男' },
-      // 第 2 排
-      { col: 1, row: 2, id: '331044', name: '蘇品樺', gender: '男' },
-      { col: 2, row: 2, id: '331035', name: '溫子皓', gender: '男' },
-      { col: 3, row: 2, id: '331050', name: '廖品捷', gender: '男' },
-      { col: 4, row: 2, id: '331022', name: '莊宏緯', gender: '男' },
-      { col: 5, row: 2, id: '331043', name: '顏振聿', gender: '男' },
-      { col: 6, row: 2, id: '331053', name: '李冠良', gender: '男' },
-      { col: 7, row: 2, id: '331055', name: '謝東昇', gender: '男' },
-      { col: 8, row: 2, id: '331028', name: '陳竑諺', gender: '男' },
-      // 第 3 排
-      { col: 1, row: 3, id: '331033', name: '黃鈞凱', gender: '男' },
-      { col: 2, row: 3, id: '331054', name: '陳柏澄', gender: '男' },
-      { col: 3, row: 3, id: '331017', name: '洪茂華', gender: '男' },
-      { col: 4, row: 3, id: '331031', name: '曾竑毓', gender: '男' },
-      { col: 5, row: 3, id: '331016', name: '邱貫崙', gender: '男' },
-      { col: 6, row: 3, id: '331005', name: '吳冠臻', gender: '男' },
-      { col: 7, row: 3, id: '331009', name: '李岳勳', gender: '男' },
-      { col: 8, row: 3, id: '331004', name: '吳俊諭', gender: '男' },
-      // 第 4 排 (8-4 為空位)
-      { col: 1, row: 4, id: '331039', name: '謝瑋佑', gender: '男' },
-      { col: 2, row: 4, id: '331056', name: '黃琬碩', gender: '男' },
-      { col: 3, row: 4, id: '331048', name: '陳冠沅', gender: '男' },
-      { col: 4, row: 4, id: '331046', name: '官和禪', gender: '男' },
-      { col: 5, row: 4, id: '331013', name: '林家鉌', gender: '男' },
-      { col: 6, row: 4, id: '331047', name: '余柏霖', gender: '男' },
-      { col: 7, row: 4, id: '331041', name: '簡翊安', gender: '男' },
-      // 第 5 排 (1-5 為空位預留，2-5 ~ 6-5 填入 5 位學生)
-      { col: 1, row: 5, id: '', name: '', emptySeat: true },
-      { col: 2, row: 5, id: '331024', name: '郭育銘', gender: '男' },
-      { col: 3, row: 5, id: '331018', name: '洪敏彥', gender: '男' },
-      { col: 4, row: 5, id: '331015', name: '林宸鋒', gender: '男' },
-      { col: 5, row: 5, id: '331003', name: '史宗翰', gender: '男' },
-      { col: 6, row: 5, id: '331014', name: '林宸宇', gender: '男' }
-    ];
+    // 亂數生成虛擬學生名單用的姓氏與名字字庫
+    const RANDOM_SURNAMES = ['陳', '林', '黃', '張', '李', '王', '吳', '劉', '蔡', '楊', '許', '鄭', '謝', '洪', '郭', '邱', '曾', '廖', '賴', '周', '葉', '蘇', '莊', '呂', '江', '何', '蕭', '羅', '高', '簡'];
+    const RANDOM_MALE_GIVEN = ['宇軒', '冠宇', '承翰', '柏翰', '彥廷', '子軒', '俊傑', '家豪', '志明', '建宏', '冠廷', '哲瑋', '睿哲', '品叡', '宥翔', '柏睿', '凱翔', '宇翔', '宗翰', '子豪', '承恩', '奕辰', '秉翰', '威廷', '皓宇', '博鈞', '俊宇', '士豪', '振宇', '冠霖', '家瑋', '柏宇', '子傑'];
+    const RANDOM_FEMALE_GIVEN = ['雅婷', '怡君', '詩涵', '宜蓁', '欣怡', '佳穎', '鈺婷', '品妍', '語彤', '詠晴', '子晴', '宥蓁', '思妤', '心怡', '雨桐'];
 
-    const EXTRA_37TH_STUDENT = { id: '331001', name: '王小明', gender: '男' };
+    // 動態產生 37 位亂數虛擬學生名單 (33 男 4 女，學號 331001 ~ 331056 隨機不重複)
+    function generateRandomRoster(maleCount = 33, femaleCount = 4) {
+      const total = maleCount + femaleCount;
+      const idPool = [];
+      for (let num = 331001; num <= 331060; num++) {
+        idPool.push(String(num));
+      }
+      // 洗牌學號池
+      for (let i = idPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idPool[i], idPool[j]] = [idPool[j], idPool[i]];
+      }
 
-    // 預設幹部資料 (完全還原截圖)
-    const DEFAULT_CADRES = {
-      counseling: ['賴柏嘉'],              // 輔導股長
-      hygiene: ['黃承楷', '簡翊安'],        // 衛生股長
-      recreation: ['陳竑諺'],              // 康樂股長
-      academic: ['翁昕伶', '楊昕霈'],       // 學藝股長
-      discipline: ['官和禪', '吳俊諭'],     // 風紀股長
-      viceLeader: ['溫子皓'],              // 副班長
-      leader: ['周庭卉']                   // 班長
-    };
+      const usedNames = new Set();
+      const createUniqueName = (isFemale) => {
+        const givenPool = isFemale ? RANDOM_FEMALE_GIVEN : RANDOM_MALE_GIVEN;
+        for (let attempt = 0; attempt < 200; attempt++) {
+          const s = RANDOM_SURNAMES[Math.floor(Math.random() * RANDOM_SURNAMES.length)];
+          const g = givenPool[Math.floor(Math.random() * givenPool.length)];
+          const fullName = s + g;
+          if (!usedNames.has(fullName)) {
+            usedNames.add(fullName);
+            return fullName;
+          }
+        }
+        return `同學${usedNames.size + 1}`;
+      };
+
+      const roster = [];
+      for (let i = 0; i < total; i++) {
+        const isFemale = i >= maleCount;
+        roster.push({
+          id: idPool[i] || String(331001 + i),
+          name: createUniqueName(isFemale),
+          gender: isFemale ? '女' : '男'
+        });
+      }
+
+      // 再次打亂順序
+      for (let i = roster.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [roster[i], roster[j]] = [roster[j], roster[i]];
+      }
+      return roster;
+    }
 
     // 應用程式全域狀態
     let appState = {
@@ -766,14 +758,22 @@
       visualMode: 'classic',
       students: [],
       seats: {},
-      cadres: JSON.parse(JSON.stringify(DEFAULT_CADRES)),
+      cadres: {
+        counseling: [],
+        hygiene: [],
+        recreation: [],
+        academic: [],
+        discipline: [],
+        viceLeader: [],
+        leader: []
+      },
       classStats: {
         total: 37,
         male: 33,
         female: 4,
         autoSum: true
       },
-      teacherName: '王宗麒'
+      teacherName: '林志遠'
     };
 
     let isSeatConfigMode = false;
@@ -797,7 +797,7 @@
     }
 
     /**
-     * 建立預設狀態 (37位學生 + 37個啟用座位 + 截圖幹部與人數)
+     * 建立預設狀態 (亂數生成 37 位虛擬學生 + 隨機入座 + 隨機指派幹部)
      */
     function buildDefaultState() {
       appState.schoolTitle = '高雄市中山工商學生座位表';
@@ -815,41 +815,53 @@
         }
       }
 
-      PRESET_DATA.forEach((item, idx) => {
-        const key = `${item.col}-${item.row}`;
-        if (item.emptySeat) {
-          appState.seats[key] = { enabled: true, locked: false, studentUid: null };
-        } else {
-          const uid = `stu_${idx}_${item.id}`;
-          appState.students.push({
-            uid,
-            id: item.id,
-            name: item.name,
-            gender: item.gender || '男'
-          });
+      // 產生 37 位亂數虛擬學生 (33 男 4 女)
+      const randomList = generateRandomRoster(33, 4);
+      randomList.forEach((item, idx) => {
+        appState.students.push({
+          uid: `stu_${Date.now()}_${idx}_${item.id}`,
+          id: item.id,
+          name: item.name,
+          gender: item.gender
+        });
+      });
+
+      // 由前排 (第 1 排至第 5 排) 開啟 37 個座位，並依亂數名單入座
+      const orderedKeys = getOrderedSeatKeys('row-first');
+      appState.students.forEach((stu, idx) => {
+        const key = orderedKeys[idx];
+        if (key) {
           appState.seats[key] = {
             enabled: true,
             locked: false,
-            studentUid: uid
+            studentUid: stu.uid
           };
         }
       });
 
-      appState.students.push({
-        uid: `stu_36_${EXTRA_37TH_STUDENT.id}`,
-        id: EXTRA_37TH_STUDENT.id,
-        name: EXTRA_37TH_STUDENT.name,
-        gender: EXTRA_37TH_STUDENT.gender
-      });
+      // 從亂數名單中隨機抽取幹部人選
+      const namesPool = appState.students.map(s => s.name);
+      appState.cadres = {
+        counseling: namesPool[0] ? [namesPool[0]] : [],
+        hygiene: namesPool.slice(1, 3),
+        recreation: namesPool[3] ? [namesPool[3]] : [],
+        academic: namesPool.slice(4, 6),
+        discipline: namesPool.slice(6, 8),
+        viceLeader: namesPool[8] ? [namesPool[8]] : [],
+        leader: namesPool[9] ? [namesPool[9]] : []
+      };
 
-      appState.cadres = JSON.parse(JSON.stringify(DEFAULT_CADRES));
+      // 隨機產生一位虛擬導師姓名
+      const teacherSurname = RANDOM_SURNAMES[Math.floor(Math.random() * RANDOM_SURNAMES.length)];
+      const teacherGiven = RANDOM_MALE_GIVEN[Math.floor(Math.random() * RANDOM_MALE_GIVEN.length)];
+      appState.teacherName = teacherSurname + teacherGiven;
+
       appState.classStats = {
         total: 37,
         male: 33,
         female: 4,
         autoSum: true
       };
-      appState.teacherName = '王宗麒';
 
       saveState();
     }
@@ -1580,14 +1592,14 @@
     function restoreOriginalPreset() {
       closeAllDropdowns();
       openConfirmModal(
-        '還原預設 37 人與幹部資料',
-        '確定要將座位、名單、幹部與人數統計還原為預設配置嗎？目前的變動將會被覆蓋。',
+        '重新產生亂數預設名單與幹部',
+        '確定要重新亂數產生 37 位虛擬學生名單、座位與幹部配置嗎？目前的變動將會被覆蓋。',
         () => {
           selectedSeatKey = null;
           buildDefaultState();
           syncHeaderInputs();
           renderAll();
-          showToast('↺ 已還原為預設座位表與幹部配置！');
+          showToast('🎲 已重新產生亂數預設名單與座位表！');
         }
       );
     }
@@ -1693,13 +1705,11 @@
 
     function resetTextareaToPreset() {
       const textarea = document.getElementById('roster-textarea');
-      const presetLines = PRESET_DATA
-        .filter(s => !s.emptySeat)
-        .map(s => `${s.id} ${s.name} ${s.gender}`);
-      presetLines.push(`${EXTRA_37TH_STUDENT.id} ${EXTRA_37TH_STUDENT.name} ${EXTRA_37TH_STUDENT.gender}`);
+      const randomPreset = generateRandomRoster(33, 4);
+      const presetLines = randomPreset.map(s => `${s.id} ${s.name} ${s.gender}`);
       textarea.value = presetLines.join('\n');
       updateModalLineCount();
-      showToast('已載入預設 37 人名單，請點擊「儲存並套用名單」生效');
+      showToast('已產生一組新的亂數 37 人名單，請點擊「儲存並套用名單」生效');
     }
 
     function saveRosterFromModal() {
